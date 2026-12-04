@@ -1,0 +1,18 @@
+# Production deployment (Linux host, e.g. AWS EC2).
+#
+#   cp .env.example .env   # fill in the values
+#   docker compose up -d --build
+#
+# Host networking lets the connector bind its UDP media port range directly on the
+# server. Open the MEDIA_PORT_MIN..MEDIA_PORT_MAX UDP range in the instance's security
+# group; the HTTP API (HTTP_ADDR) stays on localhost unless you change it.
+services:
+  whatsapp-connector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: whatsapp-connector
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - .env
